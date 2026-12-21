@@ -35,7 +35,7 @@
   </script>
   <style>
     body {
-      background-color: #16181D;
+      background-color: #111318;
       color: #F5F3EF;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     }
@@ -45,7 +45,7 @@
       width: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #16181D;
+      background: #111318;
     }
     ::-webkit-scrollbar-thumb {
       background: #2E333E;
@@ -55,80 +55,136 @@
       background: #404756;
     }
 
-    /* Subtle Ambient Glow */
+    /* Subtle Dot Grid Background */
+    .bg-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Ambient Glow Blobs */
     .ambient-glow {
-      background: radial-gradient(circle at 50% 0%, rgba(212, 180, 117, 0.08), transparent 60%);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(212, 180, 117, 0.14), transparent 42%),
+        radial-gradient(circle at 82% 24%, rgba(99, 102, 241, 0.12), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(212, 180, 117, 0.06), transparent 45%);
+    }
+
+    /* Gradient Text */
+    .text-gradient {
+      background: linear-gradient(120deg, #F5F3EF 20%, #E5C98B 65%, #D4B475 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(31, 34, 41, 0.85), rgba(22, 24, 29, 0.92));
+      backdrop-filter: blur(12px);
+    }
+
+    /* Smooth Float Animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-champagne/30 selection:text-ivory">
+<body class="antialiased selection:bg-champagne/30 selection:text-ivory bg-grid">
   <!-- Ambient Background Glow -->
   <div class="fixed inset-0 pointer-events-none ambient-glow z-0"></div>
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian/80 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-6 sm:px-8 h-16 flex items-center justify-between">
-      <a href="#top" class="font-serif text-2xl tracking-wide text-ivory hover:text-champagneLight transition-colors">
-        FGP<span class="text-champagne">.</span>
-      </a>
-      <nav class="hidden sm:flex items-center gap-8 text-xs font-mono uppercase tracking-[0.18em] text-slateMuted">
-        <a href="#about" class="hover:text-ivory transition-colors">Keahlian</a>
-        <a href="#projects" class="hover:text-ivory transition-colors">Proyek</a>
-        <a href="#experience" class="hover:text-ivory transition-colors">Pengalaman</a>
-        <a href="#contact" class="hover:text-ivory transition-colors">Kontak</a>
-      </nav>
-      <a
-        href="#contact"
-        class="px-4 py-2 rounded-full border border-champagne/40 text-champagneLight text-xs font-mono tracking-wider hover:bg-champagne/10 transition-colors"
-      >
-        Hubungi
-      </a>
-    </div>
-  </header>
-
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#111318]/80 backdrop-blur-xl">
   <main id="top" class="relative z-10 max-w-6xl mx-auto px-6 sm:px-8">
     <!-- Hero Section -->
-    <section class="pt-24 pb-20 sm:pt-32 sm:pb-28 border-b border-white/10">
-      <p id="profileEyebrow" class="text-xs font-mono uppercase tracking-[0.22em] text-champagneLight mb-5">
-        WEB ENGINEERING &amp; DATA ARCHITECTURE
-      </p>
-      <h1 id="profileName" class="font-serif text-5xl sm:text-7xl lg:text-8xl leading-[1.02] tracking-tight text-ivory mb-6">
-        Faisal Gilang Prasetyo
-      </h1>
-      <p id="profileTagline" class="text-xl sm:text-2xl text-ivory/90 font-light max-w-2xl leading-relaxed mb-5">
-        Merancang sistem web yang presisi dan arsitektur data yang terukur.
-      </p>
-      <p id="profileIntro" class="text-sm sm:text-base text-slateMuted max-w-2xl leading-relaxed mb-10">
-        Mahasiswa Sistem Informasi yang berfokus pada pengembangan aplikasi web modern dan rekayasa pipeline data end-to-end. Menggabungkan ketajaman arsitektur perangkat lunak dengan pemodelan data untuk menghasilkan solusi digital yang elegan dan berdampak.
-      </p>
-      <div class="flex flex-wrap items-center gap-4">
-        <a
-          href="#projects"
-          class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-champagne text-obsidian font-medium text-xs sm:text-sm tracking-wide hover:bg-champagneLight transition-colors"
-        >
-          Lihat Karya Pilihan
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-          </svg>
-        </a>
-        <a
-          id="heroGithubLink"
-          href="https://github.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/15 text-ivory text-xs sm:text-sm tracking-wide hover:border-champagne/50 hover:text-champagneLight transition-colors"
-        >
-          GitHub
-        </a>
-        <a
-          id="heroLinkedinLink"
-          href="https://linkedin.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/15 text-slateMuted text-xs sm:text-sm tracking-wide hover:border-white/30 hover:text-ivory transition-colors"
-        >
-          LinkedIn
-        </a>
+    <section class="pt-20 pb-20 sm:pt-28 sm:pb-24 border-b border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 mb-6">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+          </span>
+          <span id="profileEyebrow" class="text-[11px] font-mono uppercase tracking-[0.2em] text-champagneLight">
+            WEB ENGINEERING &amp; DATA ARCHITECTURE
+          </span>
+        </div>
+
+        <h1 id="profileName" class="font-serif text-5xl sm:text-7xl leading-[1.03] tracking-tight text-gradient mb-6">
+          Faisal Gilang Prasetyo
+        </h1>
+        <p id="profileTagline" class="text-xl sm:text-2xl text-ivory/90 font-light max-w-2xl leading-relaxed mb-5">
+          Merancang sistem web yang presisi dan arsitektur data yang terukur.
+        </p>
+        <p id="profileIntro" class="text-sm sm:text-base text-slateMuted max-w-2xl leading-relaxed mb-10">
+          Mahasiswa Sistem Informasi yang berfokus pada pengembangan aplikasi web modern dan rekayasa pipeline data end-to-end. Menggabungkan ketajaman arsitektur perangkat lunak dengan pemodelan data untuk menghasilkan solusi digital yang elegan dan berdampak.
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a
+            href="#projects"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-champagne to-champagneLight text-obsidian font-semibold text-xs sm:text-sm tracking-wide shadow-lg shadow-champagne/20 hover:shadow-champagne/35 hover:-translate-y-0.5 transition-all"
+          >
+            Lihat Karya Pilihan
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </a>
+          <a
+            id="heroGithubLink"
+            href="https://github.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/[0.03] border border-white/15 text-ivory text-xs sm:text-sm tracking-wide hover:border-champagne/50 hover:text-champagneLight hover:-translate-y-0.5 transition-all"
+          >
+            GitHub
+          </a>
+          <a
+            id="heroLinkedinLink"
+            href="https://linkedin.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/[0.03] border border-white/15 text-slateMuted text-xs sm:text-sm tracking-wide hover:border-white/30 hover:text-ivory hover:-translate-y-0.5 transition-all"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <!-- Visual Highlight Card -->
+      <div class="lg:col-span-5">
+        <div class="glass-card animate-float rounded-3xl border border-white/10 p-6 sm:p-8 shadow-2xl shadow-black/40 relative overflow-hidden">
+          <div class="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-champagne/15 blur-3xl pointer-events-none"></div>
+          <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+            <span class="text-xs font-mono text-slateMuted uppercase tracking-[0.18em]">Ringkasan Profil</span>
+            <div class="flex gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-400/70"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400/70"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/70"></span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 mb-6">
+            <div class="rounded-2xl bg-obsidian/80 border border-white/5 p-4">
+              <p id="statProjects" class="font-serif text-4xl text-champagneLight mb-1">4+</p>
+              <p class="text-[11px] font-mono uppercase tracking-wider text-slateMuted">Proyek Pilihan</p>
+            </div>
+            <div class="rounded-2xl bg-obsidian/80 border border-white/5 p-4">
+              <p id="statSkills" class="font-serif text-4xl text-ivory mb-1">13+</p>
+              <p class="text-[11px] font-mono uppercase tracking-wider text-slateMuted">Tech Stack</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-obsidian/80 border border-white/5 p-4 font-mono text-xs leading-relaxed">
+            <p class="text-slateMuted"><span class="text-champagneLight">const</span> focus = [</p>
+            <p class="pl-4 text-emerald-300">'Full-Stack Web Engineering',</p>
+            <p class="pl-4 text-indigo-300">'Data Warehouse &amp; ETL',</p>
+            <p class="pl-4 text-amber-200">'Machine Learning'</p>
+            <p class="text-slateMuted">];</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -409,16 +465,20 @@
       if (!grid) return;
       const skills = Array.isArray(portfolioData.skills) ? portfolioData.skills : [];
 
+      const totalSkills = skills.reduce((sum, g) => sum + ((g.items || []).length), 0);
+      const statSkillsEl = document.getElementById("statSkills");
+      if (statSkillsEl) statSkillsEl.textContent = `${totalSkills}+`;
+
       grid.innerHTML = skills
         .map(
           (group) => `
-          <article class="rounded-2xl bg-surface border border-white/10 p-6 hover:border-champagne/30 transition-colors">
+          <article class="glass-card rounded-2xl border border-white/10 p-6 hover:border-champagne/40 hover:-translate-y-1 transition-all duration-300 shadow-lg shadow-black/20">
             <h3 class="font-serif text-2xl text-ivory mb-4">${group.category || ""}</h3>
             <div class="flex flex-wrap gap-2">
               ${(group.items || [])
                 .map(
                   (item) =>
-                    `<span class="px-3 py-1 rounded-full bg-obsidian border border-white/10 text-xs font-mono text-slateMuted">${item}</span>`
+                    `<span class="px-3 py-1 rounded-full bg-obsidian/90 border border-white/10 text-xs font-mono text-slateMuted hover:text-champagneLight hover:border-champagne/40 transition-colors">${item}</span>`
                 )
                 .join("")}
             </div>
@@ -433,6 +493,10 @@
       const grid = document.getElementById("projectsGrid");
       if (!grid) return;
       const projects = Array.isArray(portfolioData.projects) ? portfolioData.projects : [];
+
+      const statProjectsEl = document.getElementById("statProjects");
+      if (statProjectsEl) statProjectsEl.textContent = `${projects.length}+`;
+
       const filtered =
         activeFilter === "All"
           ? projects
@@ -468,10 +532,10 @@
             : "";
 
           return `
-            <article class="group rounded-2xl bg-surface hover:bg-surfaceHover border border-white/10 hover:border-champagne/35 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300">
+            <article class="group glass-card rounded-2xl border border-white/10 hover:border-champagne/45 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-champagne/10">
               <div>
                 <div class="flex items-center justify-between text-xs font-mono mb-4">
-                  <span class="text-champagneLight uppercase tracking-[0.14em]">${project.category || ""}</span>
+                  <span class="px-2.5 py-1 rounded-full bg-champagne/10 border border-champagne/25 text-champagneLight uppercase tracking-[0.12em]">${project.category || ""}</span>
                   <span class="text-slateMuted">${project.year || ""}</span>
                 </div>
                 <h3 class="font-serif text-3xl text-ivory mb-3 group-hover:text-champagneLight transition-colors">
