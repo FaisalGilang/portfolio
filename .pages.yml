@@ -1,0 +1,121 @@
+content:
+
+name: portfolio
+label: Data Portofolio
+type: file
+path: data/portfolio.json
+format: json
+fields:
+
+name: profile
+label: Profil Utama
+type: object
+fields:
+
+name: eyebrow
+label: Label Atas (Eyebrow)
+type: string
+
+name: name
+label: Nama Lengkap
+type: string
+
+name: tagline
+label: Tagline Singkat
+type: string
+
+name: intro
+label: Deskripsi Perkenalan
+type: text
+
+name: email
+label: Alamat Email
+type: string
+
+name: github
+label: Link GitHub
+type: string
+
+name: linkedin
+label: Link LinkedIn
+type: string
+
+name: skills
+label: Daftar Keahlian
+type: object
+list: true
+fields:
+
+name: category
+label: Kategori
+type: string
+
+name: items
+label: Teknologi / Skill
+type: string
+list: true
+
+name: projects
+label: Karya Pilihan (Proyek)
+type: object
+list: true
+fields:
+
+name: id
+label: ID Proyek (tanpa spasi, contoh: proyek-web-1)
+type: string
+
+name: title
+label: Judul Proyek
+type: string
+
+name: category
+label: Kategori
+type: select
+options:
+values:
+- Web App
+- Data & ML
+
+name: year
+label: Tahun
+type: string
+
+name: tags
+label: Teknologi (Tags)
+type: string
+list: true
+
+name: summary
+label: Ringkasan Proyek
+type: text
+
+name: demoUrl
+label: Link Live Demo (opsional, kosongkan jika belum ada)
+type: string
+
+name: githubUrl
+label: Link GitHub (opsional)
+type: string
+
+name: experience
+label: Pendidikan & Pengalaman
+type: object
+list: true
+fields:
+
+name: period
+label: Periode (contoh: 2023 — Sekarang)
+type: string
+
+name: role
+label: Peran / Jenjang
+type: string
+
+name: organization
+label: Instansi / Proyek
+type: string
+
+name: description
+label: Deskripsi Singkat
+type: text

@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faisal Gilang Prasetyo — Web Engineering & Data Architecture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#16181D',
+            surface: '#1F2229',
+            surfaceHover: '#262A33',
+            ivory: '#F5F3EF',
+            slateMuted: '#B4B9C4',
+            champagne: '#D4B475',
+            champagneLight: '#E5C98B',
+          },
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #16181D;
+      color: #F5F3EF;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #16181D;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2E333E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #404756;
+    }
+
+    /* Subtle Ambient Glow */
+    .ambient-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(212, 180, 117, 0.08), transparent 60%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-champagne/30 selection:text-ivory">
+  <!-- Ambient Background Glow -->
+  <div class="fixed inset-0 pointer-events-none ambient-glow z-0"></div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian/80 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="font-serif text-2xl tracking-wide text-ivory hover:text-champagneLight transition-colors">
+        FGP<span class="text-champagne">.</span>
+      </a>
+      <nav class="hidden sm:flex items-center gap-8 text-xs font-mono uppercase tracking-[0.18em] text-slateMuted">
+        <a href="#about" class="hover:text-ivory transition-colors">Keahlian</a>
+        <a href="#projects" class="hover:text-ivory transition-colors">Proyek</a>
+        <a href="#experience" class="hover:text-ivory transition-colors">Pengalaman</a>
+        <a href="#contact" class="hover:text-ivory transition-colors">Kontak</a>
+      </nav>
+      <a
+        href="#contact"
+        class="px-4 py-2 rounded-full border border-champagne/40 text-champagneLight text-xs font-mono tracking-wider hover:bg-champagne/10 transition-colors"
+      >
+        Hubungi
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10 max-w-6xl mx-auto px-6 sm:px-8">
+    <!-- Hero Section -->
+    <section class="pt-24 pb-20 sm:pt-32 sm:pb-28 border-b border-white/10">
+      <p id="profileEyebrow" class="text-xs font-mono uppercase tracking-[0.22em] text-champagneLight mb-5">
+        WEB ENGINEERING &amp; DATA ARCHITECTURE
+      </p>
+      <h1 id="profileName" class="font-serif text-5xl sm:text-7xl lg:text-8xl leading-[1.02] tracking-tight text-ivory mb-6">
+        Faisal Gilang Prasetyo
+      </h1>
+      <p id="profileTagline" class="text-xl sm:text-2xl text-ivory/90 font-light max-w-2xl leading-relaxed mb-5">
+        Merancang sistem web yang presisi dan arsitektur data yang terukur.
+      </p>
+      <p id="profileIntro" class="text-sm sm:text-base text-slateMuted max-w-2xl leading-relaxed mb-10">
+        Mahasiswa Sistem Informasi yang berfokus pada pengembangan aplikasi web modern dan rekayasa pipeline data end-to-end. Menggabungkan ketajaman arsitektur perangkat lunak dengan pemodelan data untuk menghasilkan solusi digital yang elegan dan berdampak.
+      </p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a
+          href="#projects"
+          class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-champagne text-obsidian font-medium text-xs sm:text-sm tracking-wide hover:bg-champagneLight transition-colors"
+        >
+          Lihat Karya Pilihan
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </a>
+        <a
+          id="heroGithubLink"
+          href="https://github.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/15 text-ivory text-xs sm:text-sm tracking-wide hover:border-champagne/50 hover:text-champagneLight transition-colors"
+        >
+          GitHub
+        </a>
+        <a
+          id="heroLinkedinLink"
+          href="https://linkedin.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/15 text-slateMuted text-xs sm:text-sm tracking-wide hover:border-white/30 hover:text-ivory transition-colors"
+        >
+          LinkedIn
+        </a>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="about" class="py-20 sm:py-24 border-b border-white/10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-[0.2em] text-champagne mb-2">Kompetensi</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-ivory">Keahlian &amp; Teknologi</h2>
+        </div>
+        <p class="text-sm text-slateMuted max-w-md">
+          Perpaduan pengembangan web full-stack dengan fondasi rekayasa dan analisis data.
+        </p>
+      </div>
+      <div id="skillsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Diisi otomatis oleh JavaScript -->
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 sm:py-24 border-b border-white/10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-6">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-[0.2em] text-champagne mb-2">Portofolio</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-ivory">Karya Pilihan</h2>
+        </div>
+        <!-- Filter Buttons -->
+        <div class="inline-flex items-center p-1 rounded-full bg-surface border border-white/10 self-start">
+          <button
+            type="button"
+            data-filter="All"
+            class="filter-btn px-4 py-1.5 rounded-full text-xs font-mono tracking-wider transition-all bg-champagne text-obsidian"
+          >
+            Semua
+          </button>
+          <button
+            type="button"
+            data-filter="Web App"
+            class="filter-btn px-4 py-1.5 rounded-full text-xs font-mono tracking-wider transition-all text-slateMuted hover:text-ivory"
+          >
+            Web App
+          </button>
+          <button
+            type="button"
+            data-filter="Data & ML"
+            class="filter-btn px-4 py-1.5 rounded-full text-xs font-mono tracking-wider transition-all text-slateMuted hover:text-ivory"
+          >
+            Data &amp; ML
+          </button>
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Diisi otomatis oleh JavaScript -->
+      </div>
+    </section>
+
+    <!-- Experience & Education Section -->
+    <section id="experience" class="py-20 sm:py-24 border-b border-white/10">
+      <div class="mb-12">
+        <p class="text-xs font-mono uppercase tracking-[0.2em] text-champagne mb-2">Perjalanan</p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-ivory">Pendidikan &amp; Pengalaman</h2>
+      </div>
+      <div id="experienceList" class="space-y-6">
+        <!-- Diisi otomatis oleh JavaScript -->
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 sm:py-28 text-center">
+      <p class="text-xs font-mono uppercase tracking-[0.2em] text-champagne mb-3">Kontak</p>
+      <h2 class="font-serif text-4xl sm:text-6xl text-ivory mb-5">
+        Mari Membangun Sesuatu yang <span class="italic text-champagneLight">Bermakna</span>
+      </h2>
+      <p class="text-sm sm:text-base text-slateMuted max-w-xl mx-auto mb-10 leading-relaxed">
+        Terbuka untuk kolaborasi proyek, peluang magang, maupun diskusi seputar pengembangan web dan rekayasa data.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button
+          id="copyEmailBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-champagne text-obsidian font-medium text-xs sm:text-sm tracking-wide hover:bg-champagneLight transition-colors"
+        >
+          Salin Alamat Email
+        </button>
+        <a
+          id="directEmailLink"
+          href="mailto:faisalgilang543@gmail.com"
+          class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/10 text-slateMuted hover:text-ivory hover:border-white/25 text-xs sm:text-sm font-mono tracking-wider transition-all duration-300"
+        >
+          faisalgilang543@gmail.com
+        </a>
+      </div>
+      <p id="copyFeedback" class="h-5 mt-4 text-xs font-mono text-champagneLight opacity-0 transition-opacity duration-300">
+        Email berhasil disalin ke clipboard!
+      </p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-8">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-xs font-mono text-slateMuted">
+        &copy; <span id="currentYear"></span> <span id="footerName">Faisal Gilang Prasetyo</span>. Ditenagai GitHub Pages &amp; Pages CMS.
+      </p>
+      <div class="flex items-center gap-6">
+        <a id="emailFooterLink" href="mailto:faisalgilang543@gmail.com" class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-slateMuted hover:text-champagneLight transition-colors">
+          Email
+        </a>
+        <button
+          id="openCmsDrawerBtn"
+          type="button"
+          class="text-xs font-mono uppercase tracking-[0.14em] text-slateMuted hover:text-champagneLight transition-colors underline underline-offset-4 decoration-white/20"
+        >
+          Preview Data JSON (Pages CMS)
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Live JSON Preview Drawer (for testing Pages CMS schema) -->
+  <div id="cmsDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="cmsBackdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-xl bg-surface border-l border-white/10 shadow-2xl flex flex-col">
+      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-2xl text-ivory">Preview Data JSON</h3>
+          <p class="text-xs text-slateMuted font-mono">Simulasi file data/portfolio.json untuk Pages CMS</p>
+        </div>
+        <button id="closeCmsDrawer" type="button" class="p-2 rounded-full text-slateMuted hover:text-ivory hover:bg-white/10 transition-colors" aria-label="Tutup panel">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 flex-1 flex flex-col gap-3 overflow-hidden">
+        <textarea
+          id="jsonEditor"
+          spellcheck="false"
+          class="w-full flex-1 rounded-xl bg-obsidian border border-white/10 p-4 text-xs font-mono text-ivory/90 leading-relaxed focus:outline-none focus:border-champagne/60 resize-none"
+        ></textarea>
+        <p id="jsonError" class="text-xs font-mono text-red-400 min-h-[1rem]"></p>
+      </div>
+      <div class="px-6 py-4 border-t border-white/10 flex items-center justify-end gap-3">
+        <button id="resetJsonBtn" type="button" class="px-4 py-2 rounded-full border border-white/15 text-xs font-mono text-slateMuted hover:text-ivory transition-colors">
+          Reset Default
+        </button>
+        <button id="applyJsonBtn" type="button" class="px-5 py-2 rounded-full bg-champagne text-obsidian text-xs font-mono font-medium hover:bg-champagneLight transition-colors">
+          Terapkan Perubahan
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Data fallback bawaan (digunakan jika file data/portfolio.json belum tersedia atau dibuka secara lokal tanpa server)
+    const defaultData = {
+      profile: {
+        eyebrow: "WEB ENGINEERING & DATA ARCHITECTURE",
+        name: "Faisal Gilang Prasetyo",
+        tagline: "Merancang sistem web yang presisi dan arsitektur data yang terukur.",
+        intro: "Mahasiswa Sistem Informasi yang berfokus pada pengembangan aplikasi web modern dan rekayasa pipeline data end-to-end. Menggabungkan ketajaman arsitektur perangkat lunak dengan pemodelan data untuk menghasilkan solusi digital yang elegan dan berdampak.",
+        email: "faisalgilang543@gmail.com",
+        github: "https://github.com",
+        linkedin: "https://linkedin.com"
+      },
+      skills: [
+        {
+          category: "Web Development",
+          items: ["Laravel", "PHP", "JavaScript", "Tailwind CSS", "MySQL"]
+        },
+        {
+          category: "Data & Analytics",
+          items: ["Python", "SQL", "Pandas", "Scikit-Learn", "Data Warehousing"]
+        },
+        {
+          category: "Architecture & Governance",
+          items: ["ERD & UML", "ETL Pipeline", "COBIT IT Governance"]
+        }
+      ],
+      projects: [
+        {
+          id: "kossan-sanitasi",
+          title: "KOSSAN — Konseling Sanitasi",
+          category: "Web App",
+          year: "2026",
+          tags: ["Laravel", "Tailwind CSS", "JavaScript", "MySQL"],
+          summary: "Aplikasi web responsif untuk Puskesmas Semplak Bogor guna digitalisasi kuesioner sanitasi lingkungan, pemetaan risiko, dan rekomendasi kesehatan.",
+          demoUrl: "https://example.com/kossan",
+          githubUrl: "https://github.com"
+        },
+        {
+          id: "crusio-ecommerce",
+          title: "Crusio E-Commerce Platform",
+          category: "Web App",
+          year: "2026",
+          tags: ["Laravel", "MySQL", "Tailwind CSS"],
+          summary: "Platform e-commerce dengan katalog produk, keranjang belanja, sistem kupon promosi, pelacakan klik afiliasi, dan dashboard backoffice admin.",
+          demoUrl: "https://example.com/crusio",
+          githubUrl: "https://github.com"
+        },
+        {
+          id: "library-dwh-etl",
+          title: "Library Data Warehouse & ETL",
+          category: "Data & ML",
+          year: "2026",
+          tags: ["Python", "SQL", "Star Schema"],
+          summary: "Pipeline rekayasa data dari profiling, validasi karantina, hingga pemodelan dimensional untuk analisis transaksi perpustakaan.",
+          demoUrl: "https://example.com/library-dwh",
+          githubUrl: "https://github.com"
+        },
+        {
+          id: "clinical-sentiment-ml",
+          title: "Prediksi Klinis & Analisis Sentimen",
+          category: "Data & ML",
+          year: "2026",
+          tags: ["Python", "Scikit-Learn", "CRISP-DM"],
+          summary: "Pemodelan machine learning menggunakan Decision Tree dan Random Forest untuk prediksi risiko diabetes serta analisis sentimen ulasan aplikasi.",
+          demoUrl: "https://example.com/ml-study",
+          githubUrl: "https://github.com"
+        }
+      ],
+      experience: [
+        {
+          period: "2024 — 2028",
+          role: "Sistem Informasi",
+          organization: "Universitas Budi Luhur",
+          description: "Mendalami rekayasa perangkat lunak web, pemodelan basis data relasional & dimensional, machine learning, serta tata kelola TI."
+        },
+        {
+          period: "2021 — 2024",
+          role: "Rekayasa Perangkat Lunak (RPL)",
+          organization: "SMK 17 Jakarta",
+          description: "Mempelajari dasar-dasar pemrograman, pengembangan aplikasi web, basis data, dan rekayasa perangkat lunak."
+        },
+        {
+          period: "2025 — 2026",
+          role: "Pengembang Aplikasi Web (Proyek Kolaborasi)",
+          organization: "Puskesmas Semplak Bogor — KOSSAN",
+          description: "Merancang dan membangun sistem kuesioner konseling sanitasi berbasis Laravel dan Tailwind CSS untuk mendukung digitalisasi layanan kesehatan lingkungan."
+        }
+      ]
+    };
+
+    let portfolioData = structuredClone(defaultData);
+    let activeFilter = "All";
+
+    // Render Profil
+    function renderProfile() {
+      const p = portfolioData.profile || {};
+      const eyebrowEl = document.getElementById("profileEyebrow");
+      const nameEl = document.getElementById("profileName");
+      const taglineEl = document.getElementById("profileTagline");
+      const introEl = document.getElementById("profileIntro");
+      const githubEl = document.getElementById("heroGithubLink");
+      const linkedinEl = document.getElementById("heroLinkedinLink");
+      const directEmailEl = document.getElementById("directEmailLink");
+      const footerEmailEl = document.getElementById("emailFooterLink");
+      const footerNameEl = document.getElementById("footerName");
+
+      if (eyebrowEl && p.eyebrow) eyebrowEl.textContent = p.eyebrow;
+      if (nameEl && p.name) nameEl.textContent = p.name;
+      if (taglineEl && p.tagline) taglineEl.textContent = p.tagline;
+      if (introEl && p.intro) introEl.textContent = p.intro;
+      if (githubEl && p.github) githubEl.href = p.github;
+      if (linkedinEl && p.linkedin) linkedinEl.href = p.linkedin;
+      if (directEmailEl && p.email) {
+        directEmailEl.href = `mailto:${p.email}`;
+        directEmailEl.textContent = p.email;
+      }
+      if (footerEmailEl && p.email) footerEmailEl.href = `mailto:${p.email}`;
+      if (footerNameEl && p.name) footerNameEl.textContent = p.name;
+    }
+
+    // Render Keahlian
+    function renderSkills() {
+      const grid = document.getElementById("skillsGrid");
+      if (!grid) return;
+      const skills = Array.isArray(portfolioData.skills) ? portfolioData.skills : [];
+
+      grid.innerHTML = skills
+        .map(
+          (group) => `
+          <article class="rounded-2xl bg-surface border border-white/10 p-6 hover:border-champagne/30 transition-colors">
+            <h3 class="font-serif text-2xl text-ivory mb-4">${group.category || ""}</h3>
+            <div class="flex flex-wrap gap-2">
+              ${(group.items || [])
+                .map(
+                  (item) =>
+                    `<span class="px-3 py-1 rounded-full bg-obsidian border border-white/10 text-xs font-mono text-slateMuted">${item}</span>`
+                )
+                .join("")}
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    // Render Proyek
+    function renderProjects() {
+      const grid = document.getElementById("projectsGrid");
+      if (!grid) return;
+      const projects = Array.isArray(portfolioData.projects) ? portfolioData.projects : [];
+      const filtered =
+        activeFilter === "All"
+          ? projects
+          : projects.filter((item) => item.category === activeFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-2xl bg-surface border border-white/10 p-10 text-center text-slateMuted text-sm font-mono">
+            Belum ada proyek untuk kategori ini.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((project) => {
+          const demoLink = project.demoUrl
+            ? `<a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-mono text-champagneLight hover:text-ivory transition-colors">
+                Live Demo
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+                </svg>
+              </a>`
+            : "";
+
+          const githubLink = project.githubUrl
+            ? `<a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-mono text-slateMuted hover:text-ivory transition-colors">
+                GitHub
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+                </svg>
+              </a>`
+            : "";
+
+          return `
+            <article class="group rounded-2xl bg-surface hover:bg-surfaceHover border border-white/10 hover:border-champagne/35 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300">
+              <div>
+                <div class="flex items-center justify-between text-xs font-mono mb-4">
+                  <span class="text-champagneLight uppercase tracking-[0.14em]">${project.category || ""}</span>
+                  <span class="text-slateMuted">${project.year || ""}</span>
+                </div>
+                <h3 class="font-serif text-3xl text-ivory mb-3 group-hover:text-champagneLight transition-colors">
+                  ${project.title || ""}
+                </h3>
+                <p class="text-sm text-slateMuted leading-relaxed mb-6">
+                  ${project.summary || ""}
+                </p>
+              </div>
+              <div>
+                <div class="flex flex-wrap gap-2 mb-6">
+                  ${(project.tags || [])
+                    .map(
+                      (tag) =>
+                        `<span class="px-2.5 py-1 rounded-md bg-obsidian/80 border border-white/5 text-[11px] font-mono text-slateMuted">${tag}</span>`
+                    )
+                    .join("")}
+                </div>
+                <div class="flex items-center gap-5 pt-4 border-t border-white/10">
+                  ${demoLink}
+                  ${githubLink}
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    // Render Pendidikan & Pengalaman
+    function renderExperience() {
+      const list = document.getElementById("experienceList");
+      if (!list) return;
+      const items = Array.isArray(portfolioData.experience) ? portfolioData.experience : [];
+
+      list.innerHTML = items
+        .map(
+          (exp) => `
+          <article class="rounded-2xl bg-surface border border-white/10 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-10 hover:border-champagne/30 transition-colors">
+            <div class="sm:w-44 shrink-0 text-xs font-mono text-champagneLight tracking-wider pt-1">
+              ${exp.period || ""}
+            </div>
+            <div class="flex-1">
+              <h3 class="font-serif text-2xl sm:text-3xl text-ivory leading-tight mb-1">${exp.role || ""}</h3>
+              <p class="text-xs font-mono uppercase tracking-[0.14em] text-slateMuted mb-3">${exp.organization || ""}</p>
+              <p class="text-sm text-slateMuted leading-relaxed">${exp.description || ""}</p>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function renderAll() {
+      renderProfile();
+      renderSkills();
+      renderProjects();
+      renderExperience();
+    }
+
+    // Muat data dari file data/portfolio.json (untuk GitHub Pages + Pages CMS)
+    async function loadPortfolioData() {
+      try {
+        const res = await fetch("data/portfolio.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("portfolio.json tidak ditemukan");
+        const json = await res.json();
+        if (json && typeof json === "object") {
+          portfolioData = json;
+        }
+      } catch (err) {
+        // Fallback ke defaultData agar tetap tampil saat dibuka lokal
+        portfolioData = structuredClone(defaultData);
+      } finally {
+        renderAll();
+      }
+    }
+
+    // Filter Proyek
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter || "All";
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          b.classList.remove("bg-champagne", "text-obsidian");
+          b.classList.add("text-slateMuted");
+        });
+        btn.classList.add("bg-champagne", "text-obsidian");
+        btn.classList.remove("text-slateMuted");
+        renderProjects();
+      });
+    });
+
+    // Salin Email
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+    const copyFeedback = document.getElementById("copyFeedback");
+    if (copyEmailBtn && copyFeedback) {
+      copyEmailBtn.addEventListener("click", async () => {
+        const email = portfolioData?.profile?.email || "faisalgilang543@gmail.com";
+        try {
+          await navigator.clipboard.writeText(email);
+          copyFeedback.textContent = "Email berhasil disalin ke clipboard!";
+        } catch {
+          copyFeedback.textContent = `Silakan salin manual: ${email}`;
+        }
+        copyFeedback.classList.remove("opacity-0");
+        setTimeout(() => copyFeedback.classList.add("opacity-0"), 2800);
+      });
+    }
+
+    // Tahun Footer
+    const yearEl = document.getElementById("currentYear");
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    // CMS JSON Preview Drawer
+    const cmsDrawer = document.getElementById("cmsDrawer");
+    const cmsBackdrop = document.getElementById("cmsBackdrop");
+    const openCmsDrawerBtn = document.getElementById("openCmsDrawerBtn");
+    const closeCmsDrawerBtn = document.getElementById("closeCmsDrawer");
+    const jsonEditor = document.getElementById("jsonEditor");
+    const jsonError = document.getElementById("jsonError");
+    const applyJsonBtn = document.getElementById("applyJsonBtn");
+    const resetJsonBtn = document.getElementById("resetJsonBtn");
+
+    function openCmsDrawer() {
+      if (!cmsDrawer || !jsonEditor || !jsonError) return;
+      jsonEditor.value = JSON.stringify(portfolioData, null, 2);
+      jsonError.textContent = "";
+      cmsDrawer.classList.remove("hidden");
+    }
+
+    function closeCmsDrawer() {
+      if (!cmsDrawer) return;
+      cmsDrawer.classList.add("hidden");
+    }
+
+    if (openCmsDrawerBtn) openCmsDrawerBtn.addEventListener("click", openCmsDrawer);
+    if (closeCmsDrawerBtn) closeCmsDrawerBtn.addEventListener("click", closeCmsDrawer);
+    if (cmsBackdrop) cmsBackdrop.addEventListener("click", closeCmsDrawer);
+
+    if (applyJsonBtn && jsonEditor && jsonError) {
+      applyJsonBtn.addEventListener("click", () => {
+        try {
+          const parsed = JSON.parse(jsonEditor.value);
+          if (!parsed || !Array.isArray(parsed.projects)) {
+            throw new Error("Format tidak valid: properti 'projects' harus berupa array.");
+          }
+          portfolioData = parsed;
+          renderAll();
+          jsonError.textContent = "";
+          closeCmsDrawer();
+        } catch (err) {
+          jsonError.textContent = `Error JSON: ${err.message}`;
+        }
+      });
+    }
+
+    if (resetJsonBtn && jsonEditor && jsonError) {
+      resetJsonBtn.addEventListener("click", () => {
+        portfolioData = structuredClone(defaultData);
+        jsonEditor.value = JSON.stringify(portfolioData, null, 2);
+        jsonError.textContent = "";
+        renderAll();
+      });
+    }
+
+    // Inisialisasi awal
+    loadPortfolioData();
+  </script>
+</body>
+</html>

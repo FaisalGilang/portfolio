@@ -1,0 +1,87 @@
+{
+"profile": {
+"eyebrow": "WEB ENGINEERING & DATA ARCHITECTURE",
+"name": "Faisal Gilang Prasetyo",
+"tagline": "Merancang sistem web yang presisi dan arsitektur data yang terukur.",
+"intro": "Mahasiswa Sistem Informasi yang berfokus pada pengembangan aplikasi web modern dan rekayasa pipeline data end-to-end. Menggabungkan ketajaman arsitektur perangkat lunak dengan pemodelan data untuk menghasilkan solusi digital yang elegan dan berdampak.",
+"email": "faisalgilang543@gmail.com",
+"github": "https://github.com",
+"linkedin": "https://linkedin.com"
+},
+"skills": [
+{
+"category": "Web Development",
+"items": ["Laravel", "PHP", "JavaScript", "Tailwind CSS", "MySQL"]
+},
+{
+"category": "Data & Analytics",
+"items": ["Python", "SQL", "Pandas", "Scikit-Learn", "Data Warehousing"]
+},
+{
+"category": "Architecture & Governance",
+"items": ["ERD & UML", "ETL Pipeline", "COBIT IT Governance"]
+}
+],
+"projects": [
+{
+"id": "kossan-sanitasi",
+"title": "KOSSAN — Konseling Sanitasi",
+"category": "Web App",
+"year": "2026",
+"tags": ["Laravel", "Tailwind CSS", "JavaScript", "MySQL"],
+"summary": "Aplikasi web responsif untuk Puskesmas Semplak Bogor guna digitalisasi kuesioner sanitasi lingkungan, pemetaan risiko, dan rekomendasi kesehatan.",
+"demoUrl": "https://example.com/kossan",
+"githubUrl": "https://github.com"
+},
+{
+"id": "crusio-ecommerce",
+"title": "Crusio E-Commerce Platform",
+"category": "Web App",
+"year": "2026",
+"tags": ["Laravel", "MySQL", "Tailwind CSS"],
+"summary": "Platform e-commerce dengan katalog produk, keranjang belanja, sistem kupon promosi, pelacakan klik afiliasi, dan dashboard backoffice admin.",
+"demoUrl": "https://example.com/crusio",
+"githubUrl": "https://github.com"
+},
+{
+"id": "library-dwh-etl",
+"title": "Library Data Warehouse & ETL",
+"category": "Data & ML",
+"year": "2026",
+"tags": ["Python", "SQL", "Star Schema"],
+"summary": "Pipeline rekayasa data dari profiling, validasi karantina, hingga pemodelan dimensional untuk analisis transaksi perpustakaan.",
+"demoUrl": "https://example.com/library-dwh",
+"githubUrl": "https://github.com"
+},
+{
+"id": "clinical-sentiment-ml",
+"title": "Prediksi Klinis & Analisis Sentimen",
+"category": "Data & ML",
+"year": "2026",
+"tags": ["Python", "Scikit-Learn", "CRISP-DM"],
+"summary": "Pemodelan machine learning menggunakan Decision Tree dan Random Forest untuk prediksi risiko diabetes serta analisis sentimen ulasan aplikasi.",
+"demoUrl": "https://example.com/ml-study",
+"githubUrl": "https://github.com"
+}
+],
+"experience": [
+{
+"period": "2024 — 2028",
+"role": "Sistem Informasi",
+"organization": "Universitas Budi Luhur",
+"description": "Mendalami rekayasa perangkat lunak web, pemodelan basis data relasional & dimensional, machine learning, serta tata kelola TI."
+},
+{
+"period": "2021 — 2024",
+"role": "Rekayasa Perangkat Lunak (RPL)",
+"organization": "SMK 17 Jakarta",
+"description": "Mempelajari dasar-dasar pemrograman, pengembangan aplikasi web, basis data, dan rekayasa perangkat lunak."
+},
+{
+"period": "2025 — 2026",
+"role": "Pengembang Aplikasi Web (Proyek Kolaborasi)",
+"organization": "Puskesmas Semplak Bogor — KOSSAN",
+"description": "Merancang dan membangun sistem kuesioner konseling sanitasi berbasis Laravel dan Tailwind CSS untuk mendukung digitalisasi layanan kesehatan lingkungan."
+}
+]
+}
