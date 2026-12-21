@@ -1,7 +1,3 @@
-media:
-  input: images
-  output: /images
-
 content:
   - name: portfolio
     label: Data Portofolio
@@ -14,7 +10,7 @@ content:
         type: object
         fields:
           - name: eyebrow
-            label: Label Atas (Eyebrow)
+            label: Label Atas
             type: string
           - name: name
             label: Nama Lengkap
@@ -44,17 +40,17 @@ content:
             label: Kategori
             type: string
           - name: items
-            label: Teknologi / Skill
+            label: Teknologi atau Skill
             type: string
             list: true
 
       - name: projects
-        label: Karya Pilihan (Proyek)
+        label: Karya Pilihan
         type: object
         list: true
         fields:
           - name: id
-            label: ID Proyek (tanpa spasi, contoh: proyek-web-1)
+            label: ID Proyek
             type: string
           - name: title
             label: Judul Proyek
@@ -70,32 +66,32 @@ content:
             label: Tahun
             type: string
           - name: tags
-            label: Teknologi (Tags)
+            label: Teknologi
             type: string
             list: true
           - name: summary
             label: Ringkasan Proyek
             type: text
           - name: demoUrl
-            label: Link Live Demo (opsional, kosongkan jika belum ada)
+            label: Link Live Demo
             type: string
           - name: githubUrl
-            label: Link GitHub (opsional)
+            label: Link GitHub
             type: string
 
       - name: experience
-        label: Pendidikan & Pengalaman
+        label: Pendidikan dan Pengalaman
         type: object
         list: true
         fields:
           - name: period
-            label: Periode (contoh: 2023 — Sekarang)
+            label: Periode
             type: string
           - name: role
-            label: Peran / Jenjang
+            label: Peran atau Jenjang
             type: string
           - name: organization
-            label: Instansi / Proyek
+            label: Instansi atau Proyek
             type: string
           - name: description
             label: Deskripsi Singkat
